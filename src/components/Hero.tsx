@@ -37,6 +37,8 @@ export function Hero() {
             muted
             loop
             playsInline
+            disablePictureInPicture
+            disableRemotePlayback
             preload="auto"
             poster={hero.imageUrl}
             onEnded={(event) => {
@@ -45,9 +47,7 @@ export function Hero() {
               video.play().catch(() => {});
             }}
             className="h-full w-full object-cover object-center"
-          >
-            <source src={hero.videoUrl} type="video/mp4" />
-          </video>
+          />
         ) : (
           <ProductImage
             src={hero.imageUrl}
@@ -129,7 +129,7 @@ export function Hero() {
 
           <a
             href="#informacoes"
-            className="hero-btn-sheen hero-btn-sheen-gold mt-[70px] inline-flex min-h-[44px] flex-1 basis-0 items-center justify-center whitespace-nowrap rounded-full border border-white/80 bg-black/25 px-3 py-2.5 text-[12px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E7C273] hover:bg-white/15 hover:text-[#FFF5DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7C273] min-[390px]:px-4 min-[390px]:text-[13px] sm:min-h-[48px] sm:flex-initial sm:basis-auto sm:px-7 sm:py-3 sm:text-sm"
+            className="hero-btn-sheen hero-btn-sheen-gold mt-[70px] inline-flex min-h-[44px] flex-1 basis-0 items-center justify-center whitespace-nowrap rounded-full border border-white/80 bg-black/35 px-3 py-2.5 text-[12px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E7C273] hover:bg-white/15 hover:text-[#FFF5DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7C273] min-[390px]:px-4 min-[390px]:text-[13px] sm:min-h-[48px] sm:flex-initial sm:basis-auto sm:px-7 sm:py-3 sm:text-sm"
           >
             {hero.secondaryCtaLabel}
           </a>

@@ -168,3 +168,8 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

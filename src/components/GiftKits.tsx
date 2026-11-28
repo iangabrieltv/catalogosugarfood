@@ -10,12 +10,13 @@ interface GiftKitsProps {
 }
 
 const SANTA_PEEK_IMAGE_URL =
-  '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__1__a480ca76.png';
+  '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__1__a480ca76.webp';
 
 export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const programmaticScrollRef = useRef<{ targetIndex: number; expiresAt: number } | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const hasMultipleKits = products.length > 1;
@@ -63,11 +64,24 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
     setActiveIndex(closestIndex);
   }, [products.length]);
 
+  const scheduleScrollSync = useCallback(() => {
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      syncActiveIndexFromScroll();
+    });
+  }, [syncActiveIndexFromScroll]);
+
   useEffect(() => {
     syncActiveIndexFromScroll();
-    window.addEventListener('resize', syncActiveIndexFromScroll, { passive: true });
-    return () => window.removeEventListener('resize', syncActiveIndexFromScroll);
-  }, [syncActiveIndexFromScroll]);
+    window.addEventListener('resize', scheduleScrollSync, { passive: true });
+    return () => {
+      window.removeEventListener('resize', scheduleScrollSync);
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, [scheduleScrollSync, syncActiveIndexFromScroll]);
 
   const scrollToIndex = useCallback(
     (index: number) => {
@@ -123,7 +137,7 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
     <section
       id="kits-presenteaveis"
       aria-labelledby="gift-kits-heading"
-      className="relative overflow-x-clip bg-[#236442] pt-16 pb-32 text-white sm:pt-20 sm:pb-40 lg:pt-24 lg:pb-48"
+      className="perf-section relative overflow-x-clip bg-[#236442] pt-16 pb-32 text-white sm:pt-20 sm:pb-40 lg:pt-24 lg:pb-48"
     >
       {/* Papai Noel 3D espiando na transição entre Nosso Catálogo e Kits Presenteáveis */}
       <div
@@ -133,10 +147,12 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
         <img
           src={SANTA_PEEK_IMAGE_URL}
           alt=""
+          width={560}
+          height={583}
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
-          className="h-auto w-full object-contain drop-shadow-[6px_12px_18px_rgba(0,0,0,0.24)]"
+          className="h-auto w-full object-contain"
         />
       </div>
 
@@ -219,7 +235,7 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
                 type="button"
                 onClick={() => handleStep('prev')}
                 aria-label="Ver kit anterior"
-                className="absolute top-1/2 left-0 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/95 text-[#236442] shadow-[0_6px_18px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-all duration-200 hover:border-[#E7C273] hover:bg-[#E7C273] hover:text-[#112419] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11 lg:-left-3"
+                className="absolute top-1/2 left-0 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/95 text-[#236442] shadow-[0_6px_18px_rgba(0,0,0,0.18)] transition-all duration-200 hover:border-[#E7C273] hover:bg-[#E7C273] hover:text-[#112419] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11 lg:-left-3"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -228,7 +244,7 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
                 type="button"
                 onClick={() => handleStep('next')}
                 aria-label="Ver próximo kit"
-                className="absolute top-1/2 right-0 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/95 text-[#236442] shadow-[0_6px_18px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-all duration-200 hover:border-[#E7C273] hover:bg-[#E7C273] hover:text-[#112419] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11 lg:-right-3"
+                className="absolute top-1/2 right-0 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/95 text-[#236442] shadow-[0_6px_18px_rgba(0,0,0,0.18)] transition-all duration-200 hover:border-[#E7C273] hover:bg-[#E7C273] hover:text-[#112419] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:w-11 lg:-right-3"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -237,7 +253,7 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
 
           <div
             ref={carouselRef}
-            onScroll={syncActiveIndexFromScroll}
+            onScroll={scheduleScrollSync}
             onPointerDown={() => {
               programmaticScrollRef.current = null;
             }}

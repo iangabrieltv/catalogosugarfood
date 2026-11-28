@@ -5,7 +5,7 @@ export function Footer() {
   const { footer } = STORE_CONFIG;
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#1A4B31] px-6 py-16 text-white sm:px-8 sm:py-20 lg:py-24">
+    <footer className="perf-section relative overflow-hidden border-t border-white/10 bg-[#1A4B31] px-6 py-16 text-white sm:px-8 sm:py-20 lg:py-24">
       <div className="mx-auto flex max-w-[640px] flex-col items-center text-center">
         {/* Logo oficial centralizada */}
         <BrandLogo variant="light" orientation="horizontal" size="sm" />

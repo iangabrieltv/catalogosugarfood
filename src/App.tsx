@@ -1,19 +1,32 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { Check, ShoppingBag, X } from 'lucide-react';
 import { BrandMarquee } from './components/BrandMarquee';
-import { CartDrawer } from './components/CartDrawer';
 import { Catalog } from './components/Catalog';
-import { CheckoutModal } from './components/CheckoutModal';
 import { Favorites } from './components/Favorites';
 import { Footer } from './components/Footer';
 import { GiftKits } from './components/GiftKits';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { ProductPreviewSheet } from './components/ProductPreviewSheet';
 import { StoreInformation } from './components/StoreInformation';
 import { CartProvider, useCart } from './context/CartContext';
 import { CATALOG_CATEGORIES, PRODUCTS } from './data/products';
 import { Product } from './types/catalog';
+
+const ProductPreviewSheet = lazy(() =>
+  import('./components/ProductPreviewSheet').then((module) => ({
+    default: module.ProductPreviewSheet,
+  }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((module) => ({
+    default: module.CartDrawer,
+  }))
+);
+const CheckoutModal = lazy(() =>
+  import('./components/CheckoutModal').then((module) => ({
+    default: module.CheckoutModal,
+  }))
+);
 
 function CartFeedbackToast() {
   const { toastMessage, openCart, dismissToast } = useCart();
@@ -114,14 +127,15 @@ export default function App() {
 
         <Footer />
 
-        <ProductPreviewSheet
-          product={selectionState.product}
-          useFavoritePreset={selectionState.useFavoritePreset}
-          onClose={() => setSelectionState({ product: null, useFavoritePreset: false })}
-        />
-
-        <CartDrawer />
-        <CheckoutModal />
+        <Suspense fallback={null}>
+          <ProductPreviewSheet
+            product={selectionState.product}
+            useFavoritePreset={selectionState.useFavoritePreset}
+            onClose={() => setSelectionState({ product: null, useFavoritePreset: false })}
+          />
+          <CartDrawer />
+          <CheckoutModal />
+        </Suspense>
         <CartFeedbackToast />
       </div>
     </CartProvider>

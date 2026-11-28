@@ -46,7 +46,7 @@ export function StoreInformation() {
     <section
       id="informacoes"
       aria-labelledby="info-heading"
-      className="bg-[#B92835] py-16 text-white sm:py-20 lg:py-24"
+      className="perf-section bg-[#B92835] py-16 text-white sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[780px] px-5 sm:px-8">
         {/* Cabeçalho editorial alinhado à esquerda */}

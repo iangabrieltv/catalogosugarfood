@@ -13,6 +13,7 @@ export function Favorites({ products, onSelectProduct }: FavoritesProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const programmaticScrollRef = useRef<{ targetIndex: number; expiresAt: number } | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const { favoritesSection } = STORE_CONFIG;
 
@@ -88,11 +89,24 @@ export function Favorites({ products, onSelectProduct }: FavoritesProps) {
     setActiveIndex(closestIndex);
   }, [products.length]);
 
+  const scheduleScrollSync = useCallback(() => {
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      syncActiveIndexFromScroll();
+    });
+  }, [syncActiveIndexFromScroll]);
+
   useEffect(() => {
     syncActiveIndexFromScroll();
-    window.addEventListener('resize', syncActiveIndexFromScroll, { passive: true });
-    return () => window.removeEventListener('resize', syncActiveIndexFromScroll);
-  }, [syncActiveIndexFromScroll]);
+    window.addEventListener('resize', scheduleScrollSync, { passive: true });
+    return () => {
+      window.removeEventListener('resize', scheduleScrollSync);
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, [scheduleScrollSync, syncActiveIndexFromScroll]);
 
   const scrollToIndex = useCallback(
     (index: number) => {
@@ -186,7 +200,7 @@ export function Favorites({ products, onSelectProduct }: FavoritesProps) {
         {/* Carrossel horizontal fluido (mobile com preview lateral e desktop editorial amplo) */}
         <div
           ref={carouselRef}
-          onScroll={syncActiveIndexFromScroll}
+          onScroll={scheduleScrollSync}
           onPointerDown={() => {
             programmaticScrollRef.current = null;
           }}

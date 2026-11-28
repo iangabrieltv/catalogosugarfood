@@ -7,11 +7,11 @@ export const STORE_CONFIG = {
   /**
    * Logo oficial vertical fornecida pela Sugar Food (branca em fundo transparente).
    */
-  logoUrl: '/assets/aistudio/Design_sem_nome__1__ad03af19.png',
+  logoUrl: '/assets/aistudio/Design_sem_nome__1__ad03af19.webp',
   /**
    * Logo oficial horizontal fornecida pela Sugar Food para o cabeçalho.
    */
-  horizontalLogoUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar._f0bcbf13.png',
+  horizontalLogoUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar._f0bcbf13.webp',
   hero: {
     kicker: 'Coleção de Natal',
     titlePrefix: 'Os últimos dias do ano',
@@ -24,7 +24,7 @@ export const STORE_CONFIG = {
      * Vídeo oficial em loop da Sugar Food para o fundo da Hero.
      */
     videoUrl: '/assets/aistudio/Untitled_Scene_11-28_15_34_44_20261128123923_b70a5a99.mp4',
-    imageUrl: '/src/assets/images/hero_christmas_sweets_1795878086046.jpg',
+    imageUrl: '/src/assets/images/hero_christmas_sweets_1795878086046.webp',
     imageAlt:
       'Mesa natalina com brownies de chocolate amargo, panetone recheado com ganache e trufas artesanais',
   },

@@ -51,6 +51,7 @@ export function ProductImage({
       referrerPolicy="no-referrer"
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
+      fetchPriority={priority ? 'high' : 'low'}
       onError={() => setHasError(true)}
       className={className}
     />

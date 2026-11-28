@@ -13,7 +13,7 @@ export function FavoritesBackdrop() {
       {/* Folhagem natalina desfocada no canto superior esquerdo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-5 -left-5 z-0 h-44 w-44 select-none opacity-85 sm:-top-6 sm:-left-6 sm:h-60 sm:w-60 lg:-top-8 lg:-left-8 lg:h-76 lg:w-76"
+        className="pointer-events-none absolute -top-5 -left-5 z-0 h-44 w-44 select-none opacity-85 transform-gpu sm:-top-6 sm:-left-6 sm:h-60 sm:w-60 lg:-top-8 lg:-left-8 lg:h-76 lg:w-76"
       >
         <svg viewBox="0 0 320 320" fill="none" className="h-full w-full">
           <defs>
@@ -101,34 +101,54 @@ export function FavoritesBackdrop() {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full overflow-hidden select-none leading-none"
       >
         <img
-          src="/assets/aistudio/pine_garland_lights.png"
+          src="/assets/aistudio/pine_garland_lights.webp"
           alt=""
+          width={1000}
+          height={253}
+          loading="lazy"
+          decoding="async"
           draggable={false}
-          className="block h-auto w-full select-none drop-shadow-[0_5px_10px_rgba(17,36,25,0.12)] sm:hidden"
+          className="block h-auto w-full select-none sm:hidden"
         />
 
-        <div className="hidden w-full items-end justify-center drop-shadow-[0_6px_12px_rgba(17,36,25,0.12)] sm:flex sm:h-[128px] lg:h-[156px]">
+        <div className="hidden w-full items-end justify-center sm:flex sm:h-[128px] lg:h-[156px]">
           <img
-            src="/assets/aistudio/pine_garland_lights.png"
+            src="/assets/aistudio/pine_garland_lights.webp"
             alt=""
+            width={1000}
+            height={253}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="block h-full w-auto max-w-none shrink-0 select-none"
           />
           <img
-            src="/assets/aistudio/pine_garland_lights.png"
+            src="/assets/aistudio/pine_garland_lights.webp"
             alt=""
+            width={1000}
+            height={253}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="-ml-14 block h-full w-auto max-w-none shrink-0 select-none [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_100%)]"
           />
           <img
-            src="/assets/aistudio/pine_garland_lights.png"
+            src="/assets/aistudio/pine_garland_lights.webp"
             alt=""
+            width={1000}
+            height={253}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="-ml-14 hidden h-full w-auto max-w-none shrink-0 select-none [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_100%)] md:block"
           />
           <img
-            src="/assets/aistudio/pine_garland_lights.png"
+            src="/assets/aistudio/pine_garland_lights.webp"
             alt=""
+            width={1000}
+            height={253}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="-ml-14 hidden h-full w-auto max-w-none shrink-0 select-none [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_100%)] 2xl:block"
           />

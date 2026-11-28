@@ -1,6 +1,6 @@
 import { STORE_CONFIG } from '../data/storeConfig';
 
-const REPEAT_COUNT = 8;
+const REPEAT_COUNT = 6;
 
 function LogoTrackGroup({ isDuplicate = false }: { isDuplicate?: boolean }) {
   return (
@@ -16,6 +16,7 @@ function LogoTrackGroup({ isDuplicate = false }: { isDuplicate?: boolean }) {
           <img
             src={STORE_CONFIG.horizontalLogoUrl}
             alt={isDuplicate ? '' : STORE_CONFIG.fullBrandTitle}
+            decoding="async"
             referrerPolicy="no-referrer"
             className="sugar-horizontal-logo-img object-contain"
           />

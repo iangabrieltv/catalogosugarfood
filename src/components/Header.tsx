@@ -15,7 +15,7 @@ export function Header() {
   }, [lastAddedAt]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-black/50 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-xs">
       <div className="mx-auto flex h-[60px] max-w-[1200px] items-center justify-between gap-3 px-4 sm:h-[68px] sm:px-6 lg:px-8">
         <a
           href="#topo"
