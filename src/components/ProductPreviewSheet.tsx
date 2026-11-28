@@ -76,19 +76,25 @@ export function ProductPreviewSheet({
         return Math.min(...product.options.map((opt) => opt.price));
       }
     }
+    if (product.selectionType === 'flavor-mix' && product.flavors && product.flavors.length > 0) {
+      return Math.min(...product.flavors.map((flavor) => flavor.price ?? product.price));
+    }
     return product.price;
   }, [product, selectedOption]);
 
   const computedTotalPrice = useMemo(() => {
     if (!product) return 0;
-    if (product.selectionType === 'flavor-mix') {
-      return product.price * totalMixQuantity;
+    if (product.selectionType === 'flavor-mix' && product.flavors) {
+      return product.flavors.reduce((sum, flavor) => {
+        const count = flavorCounts[flavor.id] ?? 0;
+        return sum + count * (flavor.price ?? product.price);
+      }, 0);
     }
     if (product.selectionType === 'required-option') {
       return (selectedOption ? selectedOption.price : displayedUnitPrice) * quantity;
     }
     return product.price * quantity;
-  }, [product, totalMixQuantity, selectedOption, displayedUnitPrice, quantity]);
+  }, [product, flavorCounts, selectedOption, displayedUnitPrice, quantity]);
 
   if (!product) {
     return null;
@@ -128,6 +134,7 @@ export function ProductPreviewSheet({
           flavorId: flavor.id,
           label: flavor.label,
           quantity: flavorCounts[flavor.id] ?? 0,
+          unitPrice: flavor.price ?? product.price,
         }))
         .filter((flavor) => flavor.quantity > 0);
 
@@ -140,11 +147,17 @@ export function ProductPreviewSheet({
     onClose();
   };
 
+  const hasFlavorPriceRange =
+    product.selectionType === 'flavor-mix' &&
+    product.flavors &&
+    new Set(product.flavors.map((f) => f.price ?? product.price)).size > 1;
+
   const isPriceRangeDifferent =
-    product.selectionType === 'required-option' &&
-    product.options &&
-    new Set(product.options.map((o) => o.price)).size > 1 &&
-    !selectedOption;
+    (product.selectionType === 'required-option' &&
+      product.options &&
+      new Set(product.options.map((o) => o.price)).size > 1 &&
+      !selectedOption) ||
+    Boolean(hasFlavorPriceRange);
 
   return (
     <div
@@ -203,10 +216,10 @@ export function ProductPreviewSheet({
 
           <div className="mt-4 flex items-baseline justify-between border-y border-stone-200/80 py-3">
             <span className="text-xs font-medium text-stone-500">
-              {product.selectionType === 'flavor-mix'
-                ? 'Valor por unidade'
-                : isPriceRangeDifferent
-                  ? 'A partir de'
+              {isPriceRangeDifferent
+                ? 'A partir de'
+                : product.selectionType === 'flavor-mix'
+                  ? 'Valor por unidade'
                   : 'Valor unitário'}
             </span>
             <span className="[font-family:system-ui] text-xl font-bold tabular-nums text-[#B92835]">
@@ -292,7 +305,7 @@ export function ProductPreviewSheet({
                           {flavor.label}
                         </span>
                         <span className="block text-xs text-stone-500">
-                          {formatCurrency(product.price)} / un.
+                          {formatCurrency(flavor.price ?? product.price)} / un.
                         </span>
                       </div>
 

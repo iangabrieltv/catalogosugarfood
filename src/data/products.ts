@@ -15,7 +15,6 @@ export const CATALOG_CATEGORIES: CategoryOption[] = [
 
 /**
  * Catálogo centralizado dos 12 produtos de Natal da Sugar Food.
- * Preços iniciados no valor provisório de R$ 1,00 (1) para atualização futura.
  */
 export const PRODUCTS: Product[] = [
   {
@@ -26,11 +25,12 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Doces',
     shortDescription:
       'Uma pequena caixa cheia de carinho e sabor para tornar o Natal ainda mais doce. Perfeita para presentear, surpreender alguém especial ou adoçar momentos inesquecíveis.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_kit_presente_1795878088325.jpg',
+    price: 8,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__9__9bb477d1.png',
     imageAlt: 'Caixa Natalina com Brigadeiros da Sugar Food em embalagem festiva',
     isFavorite: true,
     favoriteTitle: 'Caixa de Brigadeiro com 4 Unidades',
+    favoriteDisplayPrice: 15,
     favoriteDefaultOptionId: '4-unidades',
     isGiftKit: true,
     highlightLabel: 'Para Presentear',
@@ -38,9 +38,9 @@ export const PRODUCTS: Product[] = [
     selectionType: 'required-option',
     optionsLabel: 'Tamanho da caixa',
     options: [
-      { id: '2-unidades', label: '2 unidades', price: 1 },
-      { id: '4-unidades', label: '4 unidades', price: 1 },
-      { id: '9-unidades', label: '9 unidades', price: 1 },
+      { id: '2-unidades', label: '2 unidades', price: 8 },
+      { id: '4-unidades', label: '4 unidades', price: 15 },
+      { id: '9-unidades', label: '9 unidades', price: 30 },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Doces',
     shortDescription:
       'Um presente encantador que combina o clima mágico do Natal com a doçura de um brigadeiro. Uma lembrança delicada, criativa e perfeita para surpreender neste fim de ano.',
-    price: 1,
+    price: 6,
     imageUrl: '/src/assets/images/hero_christmas_sweets_1795878086046.jpg',
     imageAlt: 'Globo de Neve com Brigadeiro da coleção de Natal Sugar Food',
     isFavorite: false,
@@ -68,7 +68,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Cookie',
     shortDescription:
       'Um mimo natalino cheio de charme para deixar as celebrações ainda mais especiais. Uma opção criativa, delicada e irresistível para presentear ou se encantar com os detalhes do Natal.',
-    price: 1,
+    price: 14,
     imageUrl: '/src/assets/images/product_brownie_recheado_1795878088406.jpg',
     imageAlt: 'Bola Bombom de Cookie decorada para o Natal',
     isFavorite: false,
@@ -83,7 +83,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Cookie',
     shortDescription:
       'Uma forma diferente e doce de transmitir carinho neste Natal. Um presente criativo que transforma uma simples lembrança em um gesto cheio de afeto.',
-    price: 1,
+    price: 7.5,
     imageUrl: '/src/assets/images/product_kit_presente_1795878088325.jpg',
     imageAlt: 'Cartão Bombom de Cookie para presentear no Natal',
     isFavorite: false,
@@ -98,21 +98,22 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Alfajor',
     shortDescription:
       'Um doce especial para celebrar o Natal com muito sabor. Escolha entre os sabores Ninho com Nutella, Brigadeiro, Oreo ou Dueto e monte sua combinação favorita.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_brownie_recheado_1795878088406.jpg',
+    price: 9,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__6__4e3e00cd.png',
     imageAlt: 'Alfajor artesanal recheado da Sugar Food',
     isFavorite: true,
     favoriteTitle: 'Alfajor de Ninho com Nutella',
+    favoriteDisplayPrice: 9,
     favoriteDefaultFlavorId: 'ninho-nutella',
     highlightLabel: 'Monte seu mix',
     isAvailable: true,
     selectionType: 'flavor-mix',
     optionsLabel: 'Escolha os sabores',
     flavors: [
-      { id: 'ninho-nutella', label: 'Ninho com Nutella' },
-      { id: 'brigadeiro', label: 'Brigadeiro' },
-      { id: 'oreo', label: 'Oreo' },
-      { id: 'dueto', label: 'Dueto — Brigadeiro + Ninho' },
+      { id: 'ninho-nutella', label: 'Ninho com Nutella', price: 9 },
+      { id: 'brigadeiro', label: 'Brigadeiro', price: 9 },
+      { id: 'oreo', label: 'Oreo', price: 9 },
+      { id: 'dueto', label: 'Dueto — Brigadeiro + Ninho', price: 9 },
     ],
   },
   {
@@ -123,8 +124,8 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Panetone',
     shortDescription:
       'Um clássico do Natal em uma versão especial para presentear e compartilhar. Escolha entre Ferrero, Ninho com Nutella, Brigadeiro, Oreo ou Dueto e deixe seu Natal ainda mais saboroso.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_panetone_trufado_1795878086727.jpg',
+    price: 20,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__5__7c06935e.png',
     imageAlt: 'Mini Chocotone artesanal trufado de Natal',
     isFavorite: false,
     highlightLabel: 'Clássico de Natal',
@@ -132,11 +133,11 @@ export const PRODUCTS: Product[] = [
     selectionType: 'flavor-mix',
     optionsLabel: 'Escolha os sabores',
     flavors: [
-      { id: 'ferrero', label: 'Ferrero' },
-      { id: 'ninho-nutella', label: 'Ninho com Nutella' },
-      { id: 'brigadeiro', label: 'Brigadeiro' },
-      { id: 'oreo', label: 'Oreo' },
-      { id: 'dueto', label: 'Dueto — Brigadeiro + Ninho' },
+      { id: 'ferrero', label: 'Ferrero', price: 22 },
+      { id: 'ninho-nutella', label: 'Ninho com Nutella', price: 22 },
+      { id: 'brigadeiro', label: 'Brigadeiro', price: 20 },
+      { id: 'oreo', label: 'Oreo', price: 20 },
+      { id: 'dueto', label: 'Dueto — Brigadeiro + Ninho', price: 20 },
     ],
   },
   {
@@ -147,8 +148,8 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Brownie',
     shortDescription:
       'Uma árvore de Natal deliciosa e cheia de charme, pensada para deixar sua mesa natalina ainda mais bonita e saborosa. Um mimo perfeito para celebrar a magia da época.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_brownie_tradicional_1795878086854.jpg',
+    price: 10,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__7__c23d070f.png',
     imageAlt: 'Mini Árvore de Brownie artesanal da Sugar Food',
     isFavorite: false,
     isAvailable: true,
@@ -162,7 +163,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Brownie',
     shortDescription:
       'Uma delicada guirlanda em versão doce, trazendo o encanto da decoração natalina para uma experiência cheia de sabor. Ideal para presentear ou compor sua celebração.',
-    price: 1,
+    price: 28,
     imageUrl: '/src/assets/images/product_bolo_natalino_1795878088058.jpg',
     imageAlt: 'Mini Guirlanda de Brownie decorada para o Natal',
     isFavorite: false,
@@ -177,16 +178,16 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Biscoito',
     shortDescription:
       'Um cartão diferente de tudo, feito para transformar o carinho em uma lembrança deliciosa. Escolha sua opção e surpreenda com um presente cheio de personalidade e espírito natalino.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_kit_presente_1795878088325.jpg',
+    price: 4,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__4__33e2bbb6.png',
     imageAlt: 'Cartão Biscoito natalino da Sugar Food',
     isFavorite: false,
     isAvailable: true,
     selectionType: 'required-option',
     optionsLabel: 'Escolha sua opção',
     options: [
-      { id: 'amanteigado', label: 'Amanteigado', price: 1 },
-      { id: 'cartao-biscoito-tabletinho', label: 'Cartão Biscoito Tabletinho', price: 1 },
+      { id: 'amanteigado', label: 'Amanteigado', price: 4 },
+      { id: 'cartao-biscoito-tabletinho', label: 'Cartão Biscoito Tabletinho', price: 6 },
     ],
   },
   {
@@ -197,7 +198,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Biscoito',
     shortDescription:
       'Uma combinação de charme e sabor em um pote especial para o Natal. Uma lembrança delicada, perfeita para presentear alguém querido e tornar a época ainda mais doce.',
-    price: 1,
+    price: 30,
     imageUrl: '/src/assets/images/hero_christmas_sweets_1795878086046.jpg',
     imageAlt: 'Pote com Biscoito Tabletinho para presente de Natal',
     isFavorite: false,
@@ -213,11 +214,12 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Biscoito',
     shortDescription:
       'Pequenos biscoitos com um toque especial de Natal, embalados para encantar. Uma lembrança delicada e cheia de carinho para presentear, compartilhar e celebrar.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_bolo_natalino_1795878088058.jpg',
+    price: 12,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__3__058b8105.png',
     imageAlt: 'Saquinho de Biscoito Guirlandinha natalino',
     isFavorite: true,
     favoriteTitle: 'Saquinho de Guirlanda de Biscoito',
+    favoriteDisplayPrice: 12,
     isAvailable: true,
     selectionType: 'simple',
   },
@@ -229,11 +231,12 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Biscoito',
     shortDescription:
       'Uma embalagem encantadora recheada de espírito natalino, perfeita para presentear com delicadeza. Uma opção clássica, charmosa e especial para adoçar as celebrações de fim de ano.',
-    price: 1,
-    imageUrl: '/src/assets/images/product_kit_presente_1795878088325.jpg',
+    price: 17,
+    imageUrl: '/assets/aistudio/O_Natal_ficamais_docecom_a_Sugar.__10__4cb4f271.png',
     imageAlt: 'Tubolata de Biscoito Amanteigado para presente de Natal',
     isFavorite: true,
     favoriteTitle: 'Tubolata de Biscoito Amanteigado',
+    favoriteDisplayPrice: 17,
     isGiftKit: true,
     highlightLabel: 'Para Presentear',
     isAvailable: true,

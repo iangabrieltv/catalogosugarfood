@@ -21,6 +21,7 @@ import {
   formatBrazilPhone,
   formatCep,
   formatCurrency,
+  getCartItemSubtotal,
 } from '../utils/format';
 
 type FormErrors = Partial<Record<keyof CheckoutFormData, string>>;
@@ -615,7 +616,11 @@ export function CheckoutModal() {
 
                   <div className="mt-3 divide-y divide-stone-200/80">
                     {items.map((item) => {
-                      const itemSubtotal = item.unitPrice * item.quantity;
+                      const itemSubtotal = getCartItemSubtotal(item);
+                      const hasMixedFlavorPrices =
+                        item.selectionType === 'flavor-mix' &&
+                        item.selectedFlavors &&
+                        new Set(item.selectedFlavors.map((f) => f.unitPrice ?? item.unitPrice)).size > 1;
                       return (
                         <div key={item.cartItemId} className="py-2.5 text-sm">
                           <div className="flex items-start justify-between gap-3">
@@ -637,6 +642,12 @@ export function CheckoutModal() {
                                       <p key={flavor.flavorId}>
                                         {flavor.label}: {flavor.quantity}{' '}
                                         {flavor.quantity === 1 ? 'unidade' : 'unidades'}
+                                        {hasMixedFlavorPrices && (
+                                          <span className="text-stone-500">
+                                            {' '}
+                                            ({formatCurrency(flavor.unitPrice ?? item.unitPrice)}/un.)
+                                          </span>
+                                        )}
                                       </p>
                                     ))}
                                     <p className="font-medium text-[#236442]">
@@ -649,9 +660,16 @@ export function CheckoutModal() {
                                   Quantidade: {item.quantity}
                                 </p>
                               )}
-                              <p className="text-xs text-stone-500">
-                                Unitário: {formatCurrency(item.unitPrice)}
-                              </p>
+                              {!(item.selectionType === 'flavor-mix' && hasMixedFlavorPrices) && (
+                                <p className="text-xs text-stone-500">
+                                  Unitário:{' '}
+                                  {formatCurrency(
+                                    item.selectionType === 'flavor-mix' && item.selectedFlavors?.[0]
+                                      ? (item.selectedFlavors[0].unitPrice ?? item.unitPrice)
+                                      : item.unitPrice
+                                  )}
+                                </p>
+                              )}
                             </div>
                             <span className="shrink-0 [font-family:system-ui] font-bold tabular-nums text-[#B92835]">
                               {formatCurrency(itemSubtotal)}

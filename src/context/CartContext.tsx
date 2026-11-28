@@ -13,6 +13,7 @@ import {
   Product,
   ProductOption,
 } from '../types/catalog';
+import { getCartItemSubtotal } from '../utils/format';
 
 const CART_STORAGE_KEY = 'sugar-food-natal-cart-v1';
 
@@ -172,7 +173,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (product: Product, flavors: CartItemFlavor[]) => {
       const activeFlavors = flavors
         .filter((flavor) => flavor.quantity > 0)
-        .map((flavor) => ({ ...flavor, quantity: Math.floor(flavor.quantity) }));
+        .map((flavor) => ({
+          ...flavor,
+          quantity: Math.floor(flavor.quantity),
+          unitPrice: flavor.unitPrice ?? product.price,
+        }));
 
       const totalQuantity = activeFlavors.reduce((acc, f) => acc + f.quantity, 0);
       if (totalQuantity <= 0) return;
@@ -295,7 +300,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const subtotal = useMemo(
-    () => items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
+    () => items.reduce((sum, item) => sum + getCartItemSubtotal(item), 0),
     [items]
   );
 

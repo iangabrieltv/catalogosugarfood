@@ -210,6 +210,7 @@ export function Favorites({ products, onSelectProduct }: FavoritesProps) {
                 product={product}
                 variant="featured"
                 displayTitle={product.favoriteTitle || product.name}
+                displayPrice={product.favoriteDisplayPrice}
                 onSelect={(selected) => onSelectProduct(selected, true)}
               />
             </div>

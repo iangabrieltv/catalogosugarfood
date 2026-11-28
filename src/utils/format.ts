@@ -30,6 +30,16 @@ export function formatCep(value: string): string {
   return `${digits.slice(0, 5)}-${digits.slice(5)}`;
 }
 
+export function getCartItemSubtotal(item: CartItem): number {
+  if (item.selectionType === 'flavor-mix' && item.selectedFlavors) {
+    return item.selectedFlavors.reduce(
+      (sum, flavor) => sum + (flavor.unitPrice ?? item.unitPrice) * flavor.quantity,
+      0
+    );
+  }
+  return item.unitPrice * item.quantity;
+}
+
 export function buildWhatsAppOrderMessage({
   items,
   formData,
@@ -80,26 +90,42 @@ export function buildWhatsAppOrderMessage({
   lines.push('*PRODUTOS DO PEDIDO*');
 
   items.forEach((item) => {
+    const itemSubtotal = getCartItemSubtotal(item);
     lines.push('');
     lines.push(`*${item.name.toUpperCase()}*`);
 
     if (item.selectionType === 'required-option' && item.selectedOption) {
       lines.push(`Opção: ${item.selectedOption.label}`);
       lines.push(`Quantidade: ${item.quantity}`);
+      lines.push(`Preço unitário: ${formatCurrency(item.unitPrice)}`);
     } else if (item.selectionType === 'flavor-mix' && item.selectedFlavors) {
-      item.selectedFlavors
-        .filter((flavor) => flavor.quantity > 0)
-        .forEach((flavor) => {
-          const unitWord = flavor.quantity === 1 ? 'unidade' : 'unidades';
-          lines.push(`${flavor.label}: ${flavor.quantity} ${unitWord}.`);
-        });
+      const activeFlavors = item.selectedFlavors.filter((f) => f.quantity > 0);
+      const uniquePrices = new Set(
+        activeFlavors.map((f) => f.unitPrice ?? item.unitPrice)
+      );
+      const hasMixedPrices = uniquePrices.size > 1;
+
+      activeFlavors.forEach((flavor) => {
+        const unitWord = flavor.quantity === 1 ? 'unidade' : 'unidades';
+        const flavorPrice = flavor.unitPrice ?? item.unitPrice;
+        lines.push(
+          hasMixedPrices
+            ? `${flavor.label}: ${flavor.quantity} ${unitWord} (${formatCurrency(flavorPrice)}/un.).`
+            : `${flavor.label}: ${flavor.quantity} ${unitWord}.`
+        );
+      });
       lines.push(`Quantidade total: ${item.quantity}.`);
+      if (!hasMixedPrices && activeFlavors.length > 0) {
+        lines.push(
+          `Preço unitário: ${formatCurrency(activeFlavors[0].unitPrice ?? item.unitPrice)}`
+        );
+      }
     } else {
       lines.push(`Quantidade: ${item.quantity}`);
+      lines.push(`Preço unitário: ${formatCurrency(item.unitPrice)}`);
     }
 
-    lines.push(`Preço unitário: ${formatCurrency(item.unitPrice)}`);
-    lines.push(`Subtotal: ${formatCurrency(item.unitPrice * item.quantity)}.`);
+    lines.push(`Subtotal: ${formatCurrency(itemSubtotal)}.`);
   });
 
   lines.push('');

@@ -16,6 +16,7 @@ export interface ProductOption {
 export interface FlavorOption {
   id: string;
   label: string;
+  price?: number;
 }
 
 export interface Product {
@@ -30,6 +31,7 @@ export interface Product {
   imageAlt: string;
   isFavorite: boolean;
   favoriteTitle?: string;
+  favoriteDisplayPrice?: number;
   favoriteDefaultOptionId?: string;
   favoriteDefaultFlavorId?: string;
   isGiftKit?: boolean;
@@ -45,6 +47,7 @@ export interface CartItemFlavor {
   flavorId: string;
   label: string;
   quantity: number;
+  unitPrice?: number;
 }
 
 export interface CartItem {

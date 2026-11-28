@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { formatCurrency } from '../utils/format';
+import { formatCurrency, getCartItemSubtotal } from '../utils/format';
 import { ProductImage } from './ProductImage';
 
 export function CartDrawer() {
@@ -116,7 +116,11 @@ export function CartDrawer() {
           <>
             <div className="flex-1 divide-y divide-stone-200/80 overflow-y-auto px-5 py-2 sm:px-6">
               {items.map((item) => {
-                const itemSubtotal = item.unitPrice * item.quantity;
+                const itemSubtotal = getCartItemSubtotal(item);
+                const hasMixedFlavorPrices =
+                  item.selectionType === 'flavor-mix' &&
+                  item.selectedFlavors &&
+                  new Set(item.selectedFlavors.map((f) => f.unitPrice ?? item.unitPrice)).size > 1;
 
                 return (
                   <article key={item.cartItemId} className="py-4">
@@ -156,12 +160,18 @@ export function CartDrawer() {
                           </p>
                         )}
 
-                        <p className="mt-1 text-xs text-stone-500">
-                          Preço unitário:{' '}
-                          <span className="[font-family:system-ui] font-medium tabular-nums text-stone-700">
-                            {formatCurrency(item.unitPrice)}
-                          </span>
-                        </p>
+                        {!(item.selectionType === 'flavor-mix' && hasMixedFlavorPrices) && (
+                          <p className="mt-1 text-xs text-stone-500">
+                            Preço unitário:{' '}
+                            <span className="[font-family:system-ui] font-medium tabular-nums text-stone-700">
+                              {formatCurrency(
+                                item.selectionType === 'flavor-mix' && item.selectedFlavors?.[0]
+                                  ? (item.selectedFlavors[0].unitPrice ?? item.unitPrice)
+                                  : item.unitPrice
+                              )}
+                            </span>
+                          </p>
+                        )}
 
                         {/* Controles para mix de sabores */}
                         {item.selectionType === 'flavor-mix' && item.selectedFlavors && (
@@ -173,6 +183,11 @@ export function CartDrawer() {
                               >
                                 <span className="truncate font-medium text-[#112419]">
                                   {flavor.label}
+                                  {hasMixedFlavorPrices && (
+                                    <span className="ml-1 font-normal text-stone-500">
+                                      ({formatCurrency(flavor.unitPrice ?? item.unitPrice)})
+                                    </span>
+                                  )}
                                 </span>
 
                                 <div className="flex shrink-0 items-center gap-1.5">

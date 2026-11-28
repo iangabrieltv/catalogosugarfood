@@ -7,16 +7,33 @@ interface ProductCardProps {
   product: Product;
   variant: 'featured' | 'catalog';
   displayTitle?: string;
+  displayPrice?: number;
   onSelect: (product: Product) => void;
 }
 
-function getCardPriceDisplay(product: Product): string {
+function getCardPriceDisplay(product: Product, displayPrice?: number): string {
+  if (typeof displayPrice === 'number') {
+    return formatCurrency(displayPrice);
+  }
   if (
     product.selectionType === 'required-option' &&
     product.options &&
     product.options.length > 0
   ) {
     const prices = product.options.map((opt) => opt.price);
+    const minPrice = Math.min(...prices);
+    const maxPrice = Math.max(...prices);
+    if (minPrice !== maxPrice) {
+      return `A partir de ${formatCurrency(minPrice)}`;
+    }
+    return formatCurrency(minPrice);
+  }
+  if (
+    product.selectionType === 'flavor-mix' &&
+    product.flavors &&
+    product.flavors.length > 0
+  ) {
+    const prices = product.flavors.map((flavor) => flavor.price ?? product.price);
     const minPrice = Math.min(...prices);
     const maxPrice = Math.max(...prices);
     if (minPrice !== maxPrice) {
@@ -31,9 +48,10 @@ export function ProductCard({
   product,
   variant,
   displayTitle,
+  displayPrice,
   onSelect,
 }: ProductCardProps) {
-  const priceLabel = getCardPriceDisplay(product);
+  const priceLabel = getCardPriceDisplay(product, displayPrice);
 
   if (variant === 'featured') {
     return (
