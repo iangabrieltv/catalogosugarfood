@@ -52,10 +52,9 @@ export const STORE_CONFIG = {
   checkout: {
     /**
      * NÚMERO OFICIAL DE WHATSAPP DA SUGAR FOOD (CONFIGURÁVEL)
-     * Insira apenas dígitos com código do país + DDD + número.
-     * Exemplo: '5511999999999'
+     * Formato: código do país (55) + DDD + número.
      */
-    whatsappNumber: '',
+    whatsappNumber: '558293214610',
     /**
      * ENDEREÇO OFICIAL PARA RETIRADA (CONFIGURÁVEL)
      * Substitua este texto pelo endereço completo de retirada da Sugar Food.
