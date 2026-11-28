@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-sugar-red: #B92835;
+  --color-sugar-red-dark: #981D28;
+  --color-sugar-green: #236442;
+  --color-sugar-green-deep: #1A4B31;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.editorial-serif-display {
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+}
+
+/* Recorte CSS fiel para exibir a logo horizontal oficial da Sugar Food sem excesso de margem transparente */
+.sugar-horizontal-logo-img {
+  position: absolute;
+  left: -12.7%;
+  top: -159.9%;
+  width: 126%;
+  height: 414.8%;
+  max-width: none;
+}
+
+/* Marquee horizontal contínuo para a faixa institucional Sugar Food */
+@keyframes brandMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: brandMarqueeScroll 36s linear infinite;
+}
+
+/* Brilho sutil deslizante para os botões da Hero */
+@keyframes buttonSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  32%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.hero-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  animation: buttonSheen 4.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.hero-btn-sheen-gold::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(231, 194, 115, 0.28),
+    transparent
+  );
+  animation-delay: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track,
+  .hero-btn-sheen::after {
+    animation: none;
+  }
+}
+
+/* Iluminação cinematográfica vermelha subindo da base da Hero até o centro */
+.hero-red-illumination {
+  background:
+    radial-gradient(
+      ellipse 95% 58% at 50% 100%,
+      rgba(178, 16, 30, 0.52) 0%,
+      rgba(138, 10, 22, 0.24) 52%,
+      transparent 80%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(130, 6, 16, 0.94) 0%,
+      rgba(146, 12, 24, 0.72) 24%,
+      rgba(118, 10, 18, 0.36) 46%,
+      rgba(95, 8, 15, 0) 74%
+    );
+}
+
+/* Vinheta escura sutil para manter contraste do vídeo com o cabeçalho e o título */
+.hero-top-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 3, 4, 0.68) 0%,
+    rgba(10, 3, 4, 0.26) 36%,
+    rgba(10, 3, 4, 0.22) 64%,
+    rgba(18, 3, 5, 0.42) 100%
+  );
+}
+
+@keyframes subtleZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-ambient-motion {
+  animation: subtleZoom 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient-motion {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

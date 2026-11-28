@@ -1,0 +1,6 @@
+{
+  "name": "Sugar Food — Doces Gourmet | Natal",
+  "description": "Loja virtual de Natal da Sugar Food — Doces Gourmet. Seleção especial de brownies, panetones, bolos e kits natalinos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
