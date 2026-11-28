@@ -15,15 +15,15 @@ export function Catalog({
   products,
   onSelectProduct,
 }: CatalogProps) {
-  const [activeCategory, setActiveCategory] = useState<CategoryId>('todos');
+  const [activeCategory, setActiveCategory] = useState<CategoryId>('tudo');
 
   const availableCategories = useMemo<CategoryOption[]>(() => {
     const productCategoryIds = new Set(products.map((item) => item.categoryId));
     const configuredIds = new Set<string>();
-    const result: CategoryOption[] = [{ id: 'todos', label: 'Todos' }];
+    const result: CategoryOption[] = [{ id: 'tudo', label: 'Tudo' }];
 
     categories.forEach((cat) => {
-      if (cat.id === 'todos') {
+      if (cat.id === 'tudo') {
         configuredIds.add(cat.id);
         return;
       }
@@ -45,11 +45,11 @@ export function Catalog({
 
   const effectiveCategory = useMemo<CategoryId>(() => {
     const stillExists = availableCategories.some((cat) => cat.id === activeCategory);
-    return stillExists ? activeCategory : 'todos';
+    return stillExists ? activeCategory : 'tudo';
   }, [activeCategory, availableCategories]);
 
   const filteredProducts = useMemo(() => {
-    if (effectiveCategory === 'todos') {
+    if (effectiveCategory === 'tudo') {
       return products;
     }
     return products.filter((item) => item.categoryId === effectiveCategory);
@@ -144,11 +144,11 @@ export function Catalog({
         )}
 
         {/* Botão para retornar ao catálogo completo quando filtrado */}
-        {effectiveCategory !== 'todos' && (
+        {effectiveCategory !== 'tudo' && (
           <div className="mt-8 flex justify-center sm:mt-10">
             <button
               type="button"
-              onClick={() => setActiveCategory('todos')}
+              onClick={() => setActiveCategory('tudo')}
               className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#1A4B31]/55 bg-white px-6 py-2.5 text-sm font-medium text-[#112419] transition-all duration-200 hover:border-[#1A4B31] hover:bg-[#1A4B31] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A4B31]"
             >
               <span>Ver todo o catálogo</span>

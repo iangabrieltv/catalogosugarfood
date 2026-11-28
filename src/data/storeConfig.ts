@@ -37,27 +37,42 @@ export const STORE_CONFIG = {
     kicker: 'Seleção em destaque',
     title: 'Os queridinhos do Natal',
     description: 'Uma seleção especial dos nossos produtos favoritos.',
-    provisionalNotice:
-      'Exibição provisória com itens ilustrativos. Cardápio e valores oficiais serão atualizados pela Sugar Food.',
   },
   catalogSection: {
     kicker: 'Cardápio completo',
     title: 'Nosso catálogo',
     description: 'Encontre o doce perfeito para celebrar com quem você ama.',
-    provisionalNotice:
-      'Catálogo demonstrativo — itens, categorias e preços finais serão definidos pela Sugar Food.',
   },
   infoSection: {
     kicker: 'Atendimento e logística',
     title: 'Informações de encomenda',
     description:
-      'Os detalhes operacionais de Natal estão em preparação e serão confirmados em breve pela equipe Sugar Food.',
+      'Confira como funciona a produção sob encomenda, prazos e confirmação dos pedidos de Natal da Sugar Food.',
+  },
+  checkout: {
+    /**
+     * NÚMERO OFICIAL DE WHATSAPP DA SUGAR FOOD (CONFIGURÁVEL)
+     * Insira apenas dígitos com código do país + DDD + número.
+     * Exemplo: '5511999999999'
+     */
+    whatsappNumber: '',
+    /**
+     * ENDEREÇO OFICIAL PARA RETIRADA (CONFIGURÁVEL)
+     * Substitua este texto pelo endereço completo de retirada da Sugar Food.
+     */
+    pickupAddress:
+      'Rua São Nicolau, 244, Brasília, Arapiraca - AL - CEP 57313-090',
+    /**
+     * TAXA DE ENTREGA (CONFIGURÁVEL)
+     * Mantenha null enquanto não houver taxa fixa definida.
+     * Quando definida, informe o valor numérico em reais (ex: 15).
+     */
+    deliveryFee: null as number | null,
   },
   footer: {
     christmasMessage:
       'Que o seu Natal seja repleto de afeto, partilha e momentos doces ao redor da mesa.',
-    institutionalNote:
-      'Sugar Food — Doces Gourmet. Vitrine digital de Natal em fase de estruturação.',
+    institutionalNote: 'Sugar Food — Doces Gourmet. Encomendas especiais de Natal.',
   },
 } as const;
 

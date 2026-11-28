@@ -5,6 +5,19 @@ export interface CategoryOption {
   label: string;
 }
 
+export type ProductSelectionType = 'simple' | 'required-option' | 'flavor-mix';
+
+export interface ProductOption {
+  id: string;
+  label: string;
+  price: number;
+}
+
+export interface FlavorOption {
+  id: string;
+  label: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -13,16 +26,54 @@ export interface Product {
   categoryLabel: string;
   shortDescription: string;
   price: number;
-  formattedPrice: string;
   imageUrl: string;
   imageAlt: string;
   isFavorite: boolean;
+  favoriteTitle?: string;
+  favoriteDefaultOptionId?: string;
+  favoriteDefaultFlavorId?: string;
+  isGiftKit?: boolean;
   highlightLabel?: string;
-  /**
-   * Marca explícita de conteúdo demonstrativo/provisório da Etapa 1.
-   * Os produtos, descrições e preços definitivos serão fornecidos pela Sugar Food.
-   */
-  isProvisional: boolean;
+  isAvailable: boolean;
+  selectionType: ProductSelectionType;
+  optionsLabel?: string;
+  options?: ProductOption[];
+  flavors?: FlavorOption[];
+}
+
+export interface CartItemFlavor {
+  flavorId: string;
+  label: string;
+  quantity: number;
+}
+
+export interface CartItem {
+  cartItemId: string;
+  productId: string;
+  name: string;
+  categoryLabel: string;
+  imageUrl: string;
+  imageAlt: string;
+  selectionType: ProductSelectionType;
+  unitPrice: number;
+  quantity: number;
+  selectedOption?: ProductOption;
+  selectedFlavors?: CartItemFlavor[];
+}
+
+export type DeliveryMethod = 'entrega' | 'retirada';
+
+export interface CheckoutFormData {
+  customerName: string;
+  customerWhatsapp: string;
+  deliveryMethod: DeliveryMethod | '';
+  cep: string;
+  street: string;
+  number: string;
+  neighborhood: string;
+  complement: string;
+  reference: string;
+  notes: string;
 }
 
 export type StoreInfoKey =

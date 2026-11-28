@@ -1,9 +1,25 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { STORE_CONFIG } from '../data/storeConfig';
 import { ProductImage } from './ProductImage';
 
 export function Hero() {
   const { hero } = STORE_CONFIG;
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    const attemptPlay = () => {
+      video.play().catch(() => {
+        // Ignora bloqueio de autoplay quando políticas do navegador restringem reprodução automática
+      });
+    };
+    attemptPlay();
+  }, []);
 
   return (
     <section
@@ -15,12 +31,19 @@ export function Hero() {
       <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         {hero.videoUrl ? (
           <video
+            ref={videoRef}
+            src={hero.videoUrl}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             poster={hero.imageUrl}
+            onEnded={(event) => {
+              const video = event.currentTarget;
+              video.currentTime = 0;
+              video.play().catch(() => {});
+            }}
             className="h-full w-full object-cover object-center"
           >
             <source src={hero.videoUrl} type="video/mp4" />

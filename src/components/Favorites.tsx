@@ -6,7 +6,7 @@ import { ProductCard } from './ProductCard';
 
 interface FavoritesProps {
   products: Product[];
-  onSelectProduct: (product: Product) => void;
+  onSelectProduct: (product: Product, useFavoritePreset?: boolean) => void;
 }
 
 export function Favorites({ products, onSelectProduct }: FavoritesProps) {
@@ -209,7 +209,8 @@ export function Favorites({ products, onSelectProduct }: FavoritesProps) {
               <ProductCard
                 product={product}
                 variant="featured"
-                onSelect={onSelectProduct}
+                displayTitle={product.favoriteTitle || product.name}
+                onSelect={(selected) => onSelectProduct(selected, true)}
               />
             </div>
           ))}
