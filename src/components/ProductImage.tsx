@@ -5,6 +5,7 @@ interface ProductImageProps {
   alt: string;
   className?: string;
   priority?: boolean;
+  eager?: boolean;
 }
 
 export function ProductImage({
@@ -12,6 +13,7 @@ export function ProductImage({
   alt,
   className = '',
   priority = false,
+  eager = false,
 }: ProductImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -49,9 +51,9 @@ export function ProductImage({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading={priority ? 'eager' : 'lazy'}
+      loading={priority || eager ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
-      fetchPriority={priority ? 'high' : 'low'}
+      fetchPriority={priority ? 'high' : 'auto'}
       onError={() => setHasError(true)}
       className={className}
     />

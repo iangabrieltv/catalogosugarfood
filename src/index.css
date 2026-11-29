@@ -10,11 +10,18 @@
 }
 
 @layer base {
+  :root,
+  html,
+  body {
+    color-scheme: light only;
+    forced-color-adjust: none;
+    background-color: #ffffff;
+    color: #1c1917;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #ffffff;
-    color: #1c1917;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -172,4 +179,15 @@
 .perf-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
+}
+
+.hero-bg-video::-webkit-media-controls,
+.hero-bg-video::-webkit-media-controls-enclosure,
+.hero-bg-video::-webkit-media-controls-panel,
+.hero-bg-video::-webkit-media-controls-play-button,
+.hero-bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+  pointer-events: none !important;
 }

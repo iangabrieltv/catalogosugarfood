@@ -59,7 +59,7 @@ export function Catalog({
     <section
       id="catalogo"
       aria-labelledby="catalog-heading"
-      className="perf-section relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="relative z-10 mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho editorial centralizado */}

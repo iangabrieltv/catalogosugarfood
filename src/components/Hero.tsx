@@ -1,35 +1,104 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { STORE_CONFIG } from '../data/storeConfig';
 import { ProductImage } from './ProductImage';
 
+const HERO_ANIMATED_FALLBACK_URL = '/assets/aistudio/hero_loop.webp';
+
 export function Hero() {
   const { hero } = STORE_CONFIG;
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [useAnimatedFallback, setUseAnimatedFallback] = useState(false);
+
+  useLayoutEffect(() => {
+    const video = videoRef.current;
+    if (!video || useAnimatedFallback) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('autoplay', '');
+    video.setAttribute('loop', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', 'true');
+    video.setAttribute('x5-playsinline', 'true');
+    video.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback');
+  }, [hero.videoUrl, useAnimatedFallback]);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    const attemptPlay = () => {
-      video.play().catch(() => {
-        // Ignora bloqueio de autoplay quando políticas do navegador restringem reprodução automática
-      });
+    if (!video || !hero.videoUrl || useAnimatedFallback) return;
+
+    let cancelled = false;
+
+    const triggerFallback = () => {
+      if (!cancelled) {
+        setUseAnimatedFallback(true);
+      }
     };
+
+    const attemptPlay = () => {
+      if (cancelled) return;
+      video.muted = true;
+      video.defaultMuted = true;
+
+      if (!video.paused) return;
+
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((error: unknown) => {
+          const errName =
+            typeof error === 'object' && error !== null && 'name' in error
+              ? String((error as { name?: string }).name)
+              : '';
+          if (errName === 'NotAllowedError') {
+            triggerFallback();
+          }
+        });
+      }
+    };
+
     attemptPlay();
-  }, []);
+
+    const stallTimer = window.setTimeout(() => {
+      if (!cancelled && !document.hidden && video.paused) {
+        triggerFallback();
+      }
+    }, 650);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        attemptPlay();
+      }
+    };
+
+    video.addEventListener('loadedmetadata', attemptPlay);
+    video.addEventListener('loadeddata', attemptPlay);
+    video.addEventListener('canplay', attemptPlay);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(stallTimer);
+      video.removeEventListener('loadedmetadata', attemptPlay);
+      video.removeEventListener('loadeddata', attemptPlay);
+      video.removeEventListener('canplay', attemptPlay);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [hero.videoUrl, useAnimatedFallback]);
 
   return (
     <section
       id="topo"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-stone-950 pt-20 pb-0 sm:pt-24 lg:pt-28"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#240407] pt-20 pb-0 sm:pt-24 lg:pt-28"
     >
-      {/* Vídeo animado em loop ocupando toda a área da Hero */}
-      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {hero.videoUrl ? (
+      {/* Vídeo animado em loop contínuo ocupando toda a área da Hero */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        {hero.videoUrl && !useAnimatedFallback ? (
           <video
             ref={videoRef}
             src={hero.videoUrl}
@@ -37,16 +106,33 @@ export function Hero() {
             muted
             loop
             playsInline
+            preload="auto"
             disablePictureInPicture
             disableRemotePlayback
-            preload="auto"
-            poster={hero.imageUrl}
             onEnded={(event) => {
               const video = event.currentTarget;
               video.currentTime = 0;
               video.play().catch(() => {});
             }}
-            className="h-full w-full object-cover object-center"
+            onPause={(event) => {
+              const video = event.currentTarget;
+              if (!document.hidden) {
+                if (video.ended) {
+                  video.currentTime = 0;
+                }
+                video.play().catch(() => setUseAnimatedFallback(true));
+              }
+            }}
+            className="hero-bg-video pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+        ) : hero.videoUrl && useAnimatedFallback ? (
+          <img
+            src={HERO_ANIMATED_FALLBACK_URL}
+            alt=""
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           />
         ) : (
           <ProductImage
