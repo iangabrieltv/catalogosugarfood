@@ -42,9 +42,10 @@ export function GiftKitsBackdrop() {
               <stop offset="80%" stopColor="#B8893A" />
               <stop offset="100%" stopColor="#6E4E1B" />
             </linearGradient>
-            <filter id={baubleShadowId} x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="7" />
-            </filter>
+            <radialGradient id={baubleShadowId} cx="50%" cy="50%" r="50%">
+              <stop offset="55%" stopColor="#2B0406" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#2B0406" stopOpacity="0" />
+            </radialGradient>
           </defs>
 
           {/* Fita dourada curva decorativa + fio vertical */}
@@ -58,14 +59,11 @@ export function GiftKitsBackdrop() {
           <line x1="176" y1="0" x2="176" y2="54" stroke="#B78D3D" strokeWidth="1.6" />
 
           {/* Sombra ambiente da esfera */}
-          <ellipse
+          <circle
             cx="182"
             cy="120"
-            rx="46"
-            ry="46"
-            fill="#2B0406"
-            fillOpacity="0.16"
-            filter={`url(#${baubleShadowId})`}
+            r="56"
+            fill={`url(#${baubleShadowId})`}
           />
 
           {/* Argola e coroa metálica dourada */}

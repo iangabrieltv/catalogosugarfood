@@ -137,7 +137,7 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
     <section
       id="kits-presenteaveis"
       aria-labelledby="gift-kits-heading"
-      className="perf-section relative overflow-x-clip bg-[#236442] pt-16 pb-32 text-white sm:pt-20 sm:pb-40 lg:pt-24 lg:pb-48"
+      className="relative overflow-x-clip bg-[#236442] pt-16 pb-32 text-white sm:pt-20 sm:pb-40 lg:pt-24 lg:pb-48"
     >
       {/* Papai Noel 3D espiando na transição entre Nosso Catálogo e Kits Presenteáveis */}
       <div
@@ -150,8 +150,9 @@ export function GiftKits({ products, onSelectProduct }: GiftKitsProps) {
           width={560}
           height={583}
           referrerPolicy="no-referrer"
-          loading="lazy"
+          loading="eager"
           decoding="async"
+          fetchPriority="auto"
           className="h-auto w-full object-contain"
         />
       </div>
