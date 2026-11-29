@@ -52,7 +52,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Um presente encantador que combina o clima mágico do Natal com a doçura de um brigadeiro. Uma lembrança delicada, criativa e perfeita para surpreender neste fim de ano.',
     price: 6,
-    imageUrl: '/src/assets/images/hero_christmas_sweets_1795878086046.webp',
+    imageUrl: '/assets/aistudio/be9b5b7b-12b8-4b0c-80ff-fdfdec5942e2_0a0d5492.jpeg',
     imageAlt: 'Globo de Neve com Brigadeiro da coleção de Natal Sugar Food',
     isFavorite: false,
     isGiftKit: true,
@@ -69,7 +69,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Um mimo natalino cheio de charme para deixar as celebrações ainda mais especiais. Uma opção criativa, delicada e irresistível para presentear ou se encantar com os detalhes do Natal.',
     price: 14,
-    imageUrl: '/src/assets/images/product_brownie_recheado_1795878088406.webp',
+    imageUrl: '/assets/aistudio/6c75c77f-386a-4027-a431-142b1b28d9db_97ca83fd.jpeg',
     imageAlt: 'Bola Bombom de Cookie decorada para o Natal',
     isFavorite: false,
     isAvailable: true,
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Uma forma diferente e doce de transmitir carinho neste Natal. Um presente criativo que transforma uma simples lembrança em um gesto cheio de afeto.',
     price: 7.5,
-    imageUrl: '/src/assets/images/product_kit_presente_1795878088325.webp',
+    imageUrl: '/assets/aistudio/e224e82b-0fa2-428f-9e53-3f4bc6af5625_ead3d2ce.jpeg',
     imageAlt: 'Cartão Bombom de Cookie para presentear no Natal',
     isFavorite: false,
     isAvailable: true,
@@ -164,7 +164,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Uma delicada guirlanda em versão doce, trazendo o encanto da decoração natalina para uma experiência cheia de sabor. Ideal para presentear ou compor sua celebração.',
     price: 28,
-    imageUrl: '/src/assets/images/product_bolo_natalino_1795878088058.webp',
+    imageUrl: '/assets/aistudio/040cdc36-ddcc-4f80-b669-be262e4264ca_2cddcd59.jpeg',
     imageAlt: 'Mini Guirlanda de Brownie decorada para o Natal',
     isFavorite: false,
     isAvailable: true,
@@ -199,7 +199,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Uma combinação de charme e sabor em um pote especial para o Natal. Uma lembrança delicada, perfeita para presentear alguém querido e tornar a época ainda mais doce.',
     price: 30,
-    imageUrl: '/src/assets/images/hero_christmas_sweets_1795878086046.webp',
+    imageUrl: '/assets/aistudio/768a5a1e-e50c-403f-a43b-739d59c25de0_61e3d968.jpeg',
     imageAlt: 'Pote com Biscoito Tabletinho para presente de Natal',
     isFavorite: false,
     isGiftKit: true,
