@@ -14,7 +14,7 @@ export const CATALOG_CATEGORIES: CategoryOption[] = [
 ];
 
 /**
- * Catálogo centralizado dos 12 produtos de Natal da Sugar Food.
+ * Catálogo centralizado dos 13 produtos de Natal da Sugar Food.
  */
 export const PRODUCTS: Product[] = [
   {
@@ -139,6 +139,21 @@ export const PRODUCTS: Product[] = [
       { id: 'oreo', label: 'Oreo', price: 20 },
       { id: 'dueto', label: 'Dueto — Brigadeiro + Ninho', price: 20 },
     ],
+  },
+  {
+    id: 'presentone',
+    slug: 'presentone',
+    name: 'Presentone',
+    categoryId: 'panetone',
+    categoryLabel: 'Panetone',
+    shortDescription:
+      'Um mimo natalino em formato de presente, banhado em chocolate com acabamento dourado e embalado com carinho. Uma lembrança delicada, saborosa e pronta para surpreender neste Natal.',
+    price: 10,
+    imageUrl: '/assets/aistudio/198eb278-06d6-4d9d-8d16-1d7219c7f9f5_91c61a68.jpeg',
+    imageAlt: 'Presentone natalino da Sugar Food em embalagem festiva com laço',
+    isFavorite: false,
+    isAvailable: true,
+    selectionType: 'simple',
   },
   {
     id: 'mini-arvore-brownie',
